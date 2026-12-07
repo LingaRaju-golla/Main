@@ -1,0 +1,70 @@
+K-means results:
+  K     inertia  silhouette
+ 2 3728.218940    0.419924
+ 3 2812.958403    0.346376
+ 4 2193.933175    0.340011
+ 5 1781.092128    0.343365
+ 6 1502.475819    0.344029
+ 7 1292.830431    0.363811
+ 8 1191.416878    0.335532
+
+K=4 segment profile:
+  segment_id  size  mean_tenure_months  mean_hours_watched_per_week  mean_monthly_recharge_inr  churn_rate segment_name                                           recommended_action
+          0   593           23.583474                     7.077066                 301.325464    0.224283      Engaged             Monitor engagement and recommend suitable packs.
+          1   543           34.162063                    22.238858                 559.727440    0.134438  Established              Encourage renewal and relevant add-on adoption.
+          2   480           34.202083                    33.638958                 942.322917    0.106250      Premium Protect high-value revenue with proactive relationship care.
+          3   784            6.316327                    14.850765                 513.507653    0.327806      At-Risk    Prioritise retention outreach and resolve service issues.
+
+New subscriber distances (hand calculation):
+  segment_id segment_name  distance
+          3      At-Risk  0.152947
+          0      Engaged  1.708266
+          1  Established  2.093665
+          2      Premium  3.117035
+
+Spend model results:
+            model  best_alpha    cv_r2  test_r2  test_mae  test_rmse
+LinearRegression         NaN 0.994115 0.992995 20.156735  24.701481
+           Ridge        0.01 0.994115 0.992995 20.156357  24.701032
+           Lasso        0.10 0.994121 0.993025 20.113494  24.648755
+
+Correlation matrix:
+                         hours_watched_per_week  hd_hours_per_week  sports_hours_per_week  channels_watched
+hours_watched_per_week                1.000000           0.978803               0.946901          0.937840
+hd_hours_per_week                     0.978803           1.000000               0.926689          0.920845
+sports_hours_per_week                 0.946901           0.926689               1.000000          0.891373
+channels_watched                      0.937840           0.920845               0.891373          1.000000
+
+Pairs with |correlation| > 0.9:
+              feature_1             feature_2  correlation
+hours_watched_per_week     hd_hours_per_week     0.978803
+hours_watched_per_week sports_hours_per_week     0.946901
+hours_watched_per_week      channels_watched     0.937840
+     hd_hours_per_week sports_hours_per_week     0.926689
+     hd_hours_per_week      channels_watched     0.920845
+
+Lasso zero coefficients: ['tenure_months', 'hours_watched_per_week', 'channels_watched']
+
+Stability (population std, ddof=0): {
+  "linear_hours_coefficient_std_ddof0": 1.9451437152262696,
+  "ridge_alpha30_hours_coefficient_std_ddof0": 0.8955216720008168,
+  "linear_coefficients": [
+    -5.731494761514313,
+    -1.7121639243987217,
+    -4.838557009348349,
+    -7.736449235337262,
+    -4.7334685271530414
+  ],
+  "ridge_coefficients": [
+    13.259815780935432,
+    15.553739622958513,
+    13.581189317537183,
+    13.023673462044146,
+    13.78605450139018
+  ]
+}
+
+Revenue-at-risk ranking not run: outputs/test_scores.csv from Part B is required.
+Complete Part B, copy its 480-row test_scores.csv into outputs/, then rerun python part_c.py.
+
+Part C analysis outputs created in outputs/.
